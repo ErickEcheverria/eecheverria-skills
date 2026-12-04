@@ -1,11 +1,14 @@
-/** Cuánto ocupa la ventana de contexto según la última respuesta: lo mismo que la status line. */
+/** Cuánto ocupa la ventana de contexto según la última respuesta. */
 export type Fill = {
   /** Tokens con que se respondió la última petición; ausente antes de la primera respuesta. */
   tokens?: number
-  /** El tamaño de la ventana del modelo, en tokens. */
+  /** El tamaño de la ventana del modelo, en tokens (el de la status line). */
   window: number
-  /** `tokens` sobre `window`, de 0 a 100; ausente antes de la primera respuesta. */
-  percent?: number
+  /**
+   * La ventana de compactación, contra la que mide /context y donde Claude Code compacta solo; puede ser
+   * menor que `window`. Ausente mientras no se sepa: entonces se mide contra `window`.
+   */
+  limit?: number
 }
 
 /** Una fila del desglose, como la lista /context. */

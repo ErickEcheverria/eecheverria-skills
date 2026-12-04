@@ -46,7 +46,7 @@
     {
       "name": "context-meter",
       "source": "./plugins/context-meter",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "productivity",
       "description": "Medidor ◔ del contexto en el pie: porcentaje, barra de color y tokens en vivo; un clic pone en el chat el desglose por categoría, como /context.",
       "author": {

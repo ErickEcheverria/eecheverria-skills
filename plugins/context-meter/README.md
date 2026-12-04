@@ -3,12 +3,12 @@
 Un mod de Claude Code: un medidor **◔** en el pie que muestra en vivo cuánto ocupa la ventana de contexto, sin tener que escribir `/context`.
 
 ```text
-⏵⏵ auto mode on · ⎇ branches · ✎ snippets · ◑ 44% ━━━━────── 176.8k/400k
+⏵⏵ auto mode on · ⎇ branches · ✎ snippets · ◔ 22% ━━──────── 88.4k/400k
 ```
 
 - **El medidor**: el círculo se llena con el contexto (`○ ◔ ◑ ◕ ●`), luego el porcentaje, una barra de 10 celdas y los tokens usados sobre el tamaño de la ventana. Es del color de Claude hasta 59%, **amarillo desde 60%** y **rojo desde 80%**.
-- **En vivo**: se actualiza cada vez que Claude Code mide el contexto, después de cada respuesta. Antes de la primera respuesta no hay medida y dice `○ ctx 400k` (el tamaño de la ventana).
-- **Se encoge**: por debajo de 140 columnas quita los tokens, y por debajo de 100 queda solo `◑ 44%`.
+- **En vivo**: se actualiza cada vez que Claude Code mide el contexto, después de cada respuesta. Antes de la primera respuesta no hay medida y dice `○ ctx 400k` (el tamaño de la ventana de compactación).
+- **Cabe en el pie**: mide el espacio que dejan la etiqueta del modo, la pista y los demás plugins del pie (`sub-meter`, ⎇ branches…), y si no alcanza suelta primero los tokens y luego la barra. El porcentaje queda siempre.
 - **Un clic** pone en el chat el desglose por categoría, como `/context`: una foto del momento, estimada localmente, sin gastar ninguna petición.
 
 ```text
@@ -19,7 +19,7 @@ Un mod de Claude Code: un medidor **◔** en el pie que muestra en vivo cuánto 
   Se compacta solo al llegar a 367k.
 ```
 
-Los números son los mismos de la status line de Claude Code. El desglose se mide contra la ventana de compactación, que puede ser menor que la del modelo; por eso su total no siempre coincide con el del medidor.
+**Contra qué mide**: contra la ventana de compactación, igual que `/context`, porque es donde Claude Code compacta solo. La status line mide contra la ventana completa del modelo, que puede ser mucho mayor: 88.4k son 9% de 1M, pero 22% de 400k. Los tokens son los de la última respuesta; el desglose los estima por categoría, así que su total puede variar un poco.
 
 ## Instalar
 
