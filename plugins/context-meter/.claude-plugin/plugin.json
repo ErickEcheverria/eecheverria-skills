@@ -1,0 +1,12 @@
+{
+  "name": "context-meter",
+  "version": "0.1.0",
+  "description": "Medidor ◔ del contexto en el pie: porcentaje, barra de color y tokens en vivo; un clic pone en el chat el desglose por categoría, como /context.",
+  "author": {
+    "name": "Erick Echeverría",
+    "email": "erickecheverria77@outlook.com"
+  },
+  "homepage": "https://github.com/ErickEcheverria/eecheverria-skills/tree/main/plugins/context-meter",
+  "repository": "https://github.com/ErickEcheverria/eecheverria-skills",
+  "types": "./types/index.d.ts"
+}
