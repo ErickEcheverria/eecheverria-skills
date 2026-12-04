@@ -1,4 +1,4 @@
-# Lista blanca: versionar solo README, CLAUDE.md, los manifiestos del plugin, los agentes, las skills y los plugins aparte.
+# Lista blanca: versionar solo README, CLAUDE.md, los manifiestos del plugin, los agentes, las skills, los plugins aparte y docs/.
 /*
 
 !.gitignore
@@ -9,6 +9,7 @@
 !agents/
 !skills/
 !plugins/
+!docs/
 
 # skill-creator queda fuera: es de Anthropic, no del usuario.
 skills/skill-creator/
