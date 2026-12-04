@@ -29,7 +29,7 @@ function engine (
   draft = { text: '' },
   fills: Fill[] = [],
   placed: string[] = [],
-  refusal?: 'dialog'
+  refusal?: 'dialog' | 'no_composer'
 ) {
   // La raíz del plugin depende de dónde corre: se reconoce la carpeta por su final, con cualquier barra.
   const inSnippets = (path: string) => /[\\/]snippets[\\/]([^\\/]+)$/.exec(path)?.[1]
@@ -110,7 +110,7 @@ test('elegir un snippet lo pone en el prompt vacío sin su título, y lo dice', 
   await $.command.run(run(''))
   const ui = await $.ui.mount(menu(placed[0]!))
   await ui.press({ key: 's:arranque' })
-  expect(fills).toEqual([{ text: 'Cambia a la rama main y baja los cambios.', mode: 'replace' }])
+  expect(fills).toEqual([{ text: 'Cambia a la rama main y baja los cambios.', mode: 'append' }])
   expect(await ui.find({ type: 'Text', text: /✓ «Arranque de sesión» quedó en el prompt/ })).toBeDefined()
   await ui.unmount()
 })
@@ -139,8 +139,9 @@ test('/snip con claves pone esos textos seguidos, sin pasar por el menú, y quit
   expect(placed.length).toBe(0)
   expect(fills).toEqual([{
     text: 'A partir de main, crea la rama feat/[nombre-feature].\n\nLevanta el proyecto en local.\n\nDéjalo abierto.',
-    mode: 'replace'
+    mode: 'append'
   }])
+  expect(result.isTextDisplayOnly).toBe(true)
   expect(result.text).toMatch(/^✎ «Nueva feature» \+ «Pruebas con Chrome» quedaron en el prompt/)
 })
 
@@ -161,4 +162,42 @@ test('si el prompt no acepta el texto, el menú lo dice como error', async ($, o
   // La razón (`refusal`) solo llega cuando la da el motor; la de un hook se pierde en el camino.
   expect(await ui.find({ type: 'Text', text: /✕ No se pudo escribir en el prompt/ })).toBeDefined()
   await ui.unmount()
+})
+
+test('/snip respeta el orden de las claves y se agrega a lo ya escrito', async ($, on) => {
+  const draft = { text: 'Contexto:\n' }
+  engine(on, team(), draft)
+  await $.command.run(run('pruebas arranque'))
+  expect(draft.text).toBe(
+    'Contexto:\n\nLevanta el proyecto en local.\n\nDéjalo abierto.\n\nCambia a la rama main y baja los cambios.'
+  )
+})
+
+test('/snip dice el error si el prompt no acepta el texto', async ($, on) => {
+  engine(on, team(), { text: '' }, [], [], 'no_composer')
+  const result = await $.command.run(run('feature'))
+  expect(result.text).toMatch(/^✕ No se pudo escribir en el prompt/)
+  expect(result.isTextDisplayOnly).toBe(true)
+})
+
+test('las claves no tienen espacios, una clave repetida se queda con el primer archivo y sin título vale la clave', async ($, on) => {
+  const placed: string[] = []
+  const fills: Fill[] = []
+  engine(on, {
+    '01-feature.md': '# Feature A\n\nuno',
+    '05-Feature.md': '# Feature B\n\ndos',
+    '04-nueva feature.md': 'Sin título.\nSegunda línea.',
+    '2024.md': '# Solo número\n\nno tiene clave',
+    '06-blanco.md': '#   \nEl título está en blanco.'
+  }, { text: '' }, fills, placed)
+  await $.command.run(run(''))
+  const ui = await $.ui.mount(menu(placed[0]!))
+  expect((await ui.find({ key: 's:feature' }))?.text).toMatch(/Feature A/)
+  expect(await ui.find({ type: 'Text', text: /Feature B|Solo número/ })).toBeUndefined()
+  expect((await ui.find({ key: 's:nueva-feature' }))?.text).toMatch(/nueva-feature\s+\/snip nueva-feature/)
+  expect((await ui.find({ key: 's:blanco' }))?.text).toMatch(/blanco\s+\/snip blanco/)
+  await ui.unmount()
+
+  await $.command.run(run('nueva-feature'))
+  expect(fills.at(-1)?.text).toBe('Sin título.\nSegunda línea.')
 })

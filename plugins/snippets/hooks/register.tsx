@@ -3,8 +3,8 @@ import type { EngineInterface, FsEntry, Register, RenderNode } from 'claude-code
 
 import type { Message, Notice, Snippet } from '../types'
 
-// Los textos de la carpeta snippets/, en el orden de sus archivos.
-const snippets = atom({ plugin: 'snippets', key: 'snippets' } as const, [])
+// Los textos de la carpeta snippets/, en el orden de sus archivos. Cambia la etiqueta si cambian los campos de Snippet.
+const snippets = atom({ plugin: 'snippets', key: 'snippets' } as const, [], { shape: 'snippets-1' })
 // Lo que muestra cada menú puesto en el chat, por su id. Cambia la etiqueta si cambian los campos de Message.
 const messages = atom({ plugin: 'snippets', key: 'messages' } as const, {}, { shape: 'messages-1' })
 
@@ -13,55 +13,75 @@ const SEPARATOR = ' · '
 const NARROW_COLUMNS = 100
 const MESSAGES_KEPT = 20
 const INDENT = 2
+const BOM = 0xfeff
 
 // Distingue dos menús puestos en el mismo milisegundo.
 let placed = 0
 
-/** `01-arranque.md` → `arranque`: sin el número de orden ni la extensión. */
-const keyOf = (file: string) => file.replace(/\.md$/i, '').replace(/^\d+[-_ ]*/, '').toLowerCase()
+/**
+ * `01-arranque.md` → `arranque`: sin el número de orden ni la extensión, en minúsculas y sin espacios, que
+ * `/snip` separa las claves por espacios (`04-nueva feature.md` → `nueva-feature`).
+ */
+const keyOf = (file: string) =>
+  file.replace(/\.md$/i, '').replace(/^\d+[-_ ]*/, '').trim().toLowerCase().replace(/\s+/g, '-')
 
 /** El título sale de la primera línea `# …`; el resto es el texto. Un archivo sin texto no es snippet. */
 function parse (key: string, source: string): Snippet | undefined {
   // Sin BOM y con cualquier fin de línea: con autocrlf, en Windows llegan con \r\n.
-  const lines = source.replace(/^﻿/, '').split(/\r?\n/)
+  const lines = (source.charCodeAt(0) === BOM ? source.slice(1) : source).split(/\r?\n/)
   const first = lines.findIndex(line => line.trim() !== '')
-  const heading = first >= 0 ? /^#\s+(.+?)\s*$/.exec(lines[first] ?? '') : null
+  const heading = first >= 0 ? /^#\s+(\S.*?)\s*$/.exec(lines[first] ?? '') : null
   const text = (heading ? lines.slice(first + 1) : lines).join('\n').trim()
   return text === '' ? undefined : { key, title: heading?.[1] ?? key, text }
 }
 
-/** Lee los .md de la carpeta snippets/ del plugin y los deja en el estado. */
+/**
+ * Lee los .md de la carpeta snippets/ del plugin y los deja en el estado. Un nombre que no deja clave
+ * (`01.md`) no entra, y si dos archivos dan la misma clave gana el primero: cada clave pide un solo texto.
+ */
 async function load ($: EngineInterface): Promise<Snippet[]> {
   const folder = `${$.plugin.root.replace(/\\/g, '/')}/snippets`
   const entries = await $.fs.list(folder).catch((): FsEntry[] => [])
   const files = entries
-    .filter(entry => entry.kind === 'file' && /\.md$/i.test(entry.name))
+    .filter(entry => entry.kind === 'file' && /\.md$/i.test(entry.name) && keyOf(entry.name) !== '')
     .sort((a, b) => a.name.localeCompare(b.name))
   const found = await Promise.all(files.map(async ({ name }) => {
     const source = await $.fs.read(`${folder}/${name}`).catch(() => undefined)
     return typeof source === 'string' ? parse(keyOf(name), source) : undefined
   }))
-  const list = found.filter((snippet): snippet is Snippet => snippet !== undefined)
+  const list = found.filter((snippet, i): snippet is Snippet =>
+    snippet !== undefined && found.findIndex(other => other?.key === snippet.key) === i)
   await update($, snippets, () => list)
   return list
 }
 
-/** Lo que va entre lo que ya está escrito y el snippet: que quede separado por una línea en blanco. */
-const gapAfter = (draft: string) => (draft.endsWith('\n\n') ? '' : draft.endsWith('\n') ? '\n' : '\n\n')
+/** Lo que va entre lo ya escrito y el snippet para que quede una línea en blanco: cuenta los saltos del final. */
+function gapAfter (draft: string) {
+  if (draft.trim() === '') return ''
+  const newlines = (/\s*$/.exec(draft)?.[0].match(/\n/g) ?? []).length
+  return '\n'.repeat(Math.max(0, 2 - newlines))
+}
 
-/** Pone los textos al final de lo que ya hay en el prompt, sin enviarlos: quien los usa los edita y envía. */
+/**
+ * Pone los textos al final de lo que ya hay en el prompt, sin enviarlos: quien los usa los edita y envía.
+ * Siempre agrega y nunca reemplaza: si la lectura del prompt llega vacía sin estarlo (otro plugin la niega, o
+ * dos clics seguidos), reemplazar borraría lo escrito.
+ */
 async function fill ($: EngineInterface, chosen: Snippet[]): Promise<Notice> {
   const draft = (await $.prompt.read()).text
   const body = chosen.map(snippet => snippet.text).join('\n\n')
-  const isEmpty = draft.trim() === ''
-  const filled = await $.prompt.fill(isEmpty ? { text: body, mode: 'replace' } : { text: gapAfter(draft) + body, mode: 'append' })
-  if (!filled.isFilled) {
-    const why = filled.refusal === 'dialog' ? ': hay un diálogo abierto' : filled.refusal === 'no_composer' ? ': esta sesión no tiene prompt' : ''
-    return { text: `No se pudo escribir en el prompt${why}.`, isError: true }
-  }
+  const filled = await $.prompt.fill({ text: gapAfter(draft) + body, mode: 'append' })
   const names = chosen.map(snippet => `«${snippet.title}»`).join(' + ')
-  return { text: `${names} ${chosen.length === 1 ? 'quedó' : 'quedaron'} en el prompt: edítalo y envíalo.`, isError: false }
+  if (filled.isFilled) {
+    return { text: `${names} ${chosen.length === 1 ? 'quedó' : 'quedaron'} en el prompt: edítalo y envíalo.`, isError: false }
+  }
+  // Nadie contestó: el texto pudo haber entrado. Volver a pulsar lo duplicaría.
+  if (filled.refusal === 'unanswered') return { text: `No se confirmó si ${names} entró: revisa el prompt antes de volver a pulsar.`, isError: true }
+  const why = filled.refusal === 'dialog' ? ': hay un diálogo abierto' : filled.refusal === 'no_composer' ? ': esta sesión no tiene prompt' : ''
+  return { text: `No se pudo escribir en el prompt${why}.`, isError: true }
 }
+
+const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error))
 
 async function post ($: EngineInterface) {
   await load($)
@@ -77,7 +97,7 @@ async function choose ($: EngineInterface, id: string, key: string) {
   try {
     notice = snippet ? await fill($, [snippet]) : { text: 'Ese snippet ya no está.', isError: true }
   } catch (error) {
-    notice = { text: error instanceof Error ? error.message : String(error), isError: true }
+    notice = { text: messageOf(error), isError: true }
   }
   await update($, messages, all => (all[id] ? { ...all, [id]: { notice } } : all))
 }
@@ -105,20 +125,27 @@ export const register: Register = on => {
   })
 
   // `/snip` muestra el menú; `/snip feature pruebas` pone esos textos seguidos, en ese orden.
+  // Lo que responde es para quien lo escribió, no para el modelo: no va en ninguna petición.
   on('command.run', { command: 'snip' }, async ($, e) => {
+    const say = (text: string) => ({ text, isTextDisplayOnly: true as const })
     const keys = e.args.trim().toLowerCase().split(/\s+/).filter(Boolean)
     if (keys.length === 0) {
       const posted = await post($)
-      return posted.isPlaced ? {} : { text: `No se pudo mostrar la lista: ${posted.reason}` }
+      return posted.isPlaced ? {} : say(`No se pudo mostrar la lista: ${posted.reason}`)
     }
     const all = await load($)
-    if (all.length === 0) return { text: 'No hay snippets en la carpeta snippets/ del plugin.' }
+    if (all.length === 0) return say('No hay snippets en la carpeta snippets/ del plugin.')
     const missing = keys.filter(key => !all.some(snippet => snippet.key === key))
     if (missing.length > 0) {
-      return { text: `No hay snippet ${missing.map(key => `"${key}"`).join(', ')}. Hay: ${all.map(s => s.key).join(', ')}.` }
+      return say(`No hay snippet ${missing.map(key => `"${key}"`).join(', ')}. Hay: ${all.map(s => s.key).join(', ')}.`)
     }
-    const notice = await fill($, keys.map(key => all.find(snippet => snippet.key === key)!))
-    return { text: (notice.isError ? '✕ ' : '✎ ') + notice.text }
+    let notice: Notice
+    try {
+      notice = await fill($, keys.map(key => all.find(snippet => snippet.key === key)!))
+    } catch (error) {
+      notice = { text: messageOf(error), isError: true }
+    }
+    return say((notice.isError ? '✕ ' : '✎ ') + notice.text)
   })
 
   // El pie, junto al modo de permisos: lo de abajo y luego el botón. Nada si no hay snippets.

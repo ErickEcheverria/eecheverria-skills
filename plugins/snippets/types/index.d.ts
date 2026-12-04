@@ -16,6 +16,6 @@ export type Message = { notice: Notice | null }
 
 declare module 'claude-code' {
   interface PluginState {
-    snippets: { snippets: Snippet[]; messages: Shaped<Record<string, Message>> }
+    snippets: { snippets: Shaped<Snippet[]>; messages: Shaped<Record<string, Message>> }
   }
 }
