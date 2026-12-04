@@ -67,8 +67,8 @@ Actualiza también:
 
 ```bash
 claude plugin validate .                       # manifiestos y frontmatter de pb-skills
-claude plugin validate ./plugins/git-branches  # igual con ./plugins/dev-servers
-claude plugin test ./plugins/git-branches      # tests del mod (hooks/register.test.tsx); igual con dev-servers
+claude plugin validate ./plugins/git-branches  # igual con ./plugins/dev-servers y ./plugins/snippets
+claude plugin test ./plugins/git-branches      # tests del mod (hooks/register.test.tsx); igual con dev-servers y snippets
 claude --plugin-dir .                          # sesión con esta copia local de pb-skills
 ```
 
