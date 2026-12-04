@@ -7,12 +7,13 @@ eecheverria: cada máquina las recibe instalando el plugin, no clonando el repo 
 
 | Ruta | Qué es |
 |---|---|
-| `.claude-plugin/marketplace.json` | Catálogo del marketplace: lista `pb-skills`, `git-branches` y `dev-servers`, cada uno con su versión |
+| `.claude-plugin/marketplace.json` | Catálogo del marketplace: lista `pb-skills`, `git-branches`, `dev-servers` y `snippets`, cada uno con su versión |
 | `.claude-plugin/plugin.json` | Manifiesto de `pb-skills` (el plugin es la raíz del repo) |
 | `skills/<skill>/SKILL.md` | Una carpeta por skill, con `references/`, `scripts/` o `assets/` si los usa |
 | `agents/*.md` | Agentes revisores de contexto fresco (`revisor-adversarial`, `revisor-seguridad`) |
 | `plugins/git-branches/` | Plugin aparte: un mod de Claude Code (`hooks/register.tsx`) con sus tests |
 | `plugins/dev-servers/` | Plugin aparte: el mod ▶ dev, con sus tests y `bin/` (intermedio y guardián que matan el árbol de procesos) |
+| `plugins/snippets/` | Plugin aparte: el mod ✎ snippets, con sus tests y `snippets/*.md` (los textos). Editar un texto es cambiar el plugin: sube su versión |
 
 Todo está en español: skills, agentes, commits y documentación.
 
@@ -66,8 +67,8 @@ Actualiza también:
 
 ```bash
 claude plugin validate .                       # manifiestos y frontmatter de pb-skills
-claude plugin validate ./plugins/git-branches  # igual con ./plugins/dev-servers
-claude plugin test ./plugins/git-branches      # tests del mod (hooks/register.test.tsx); igual con dev-servers
+claude plugin validate ./plugins/git-branches  # igual con ./plugins/dev-servers y ./plugins/snippets
+claude plugin test ./plugins/git-branches      # tests del mod (hooks/register.test.tsx); igual con dev-servers y snippets
 claude --plugin-dir .                          # sesión con esta copia local de pb-skills
 ```
 
