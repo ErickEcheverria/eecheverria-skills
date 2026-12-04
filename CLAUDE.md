@@ -14,6 +14,7 @@ eecheverria: cada máquina las recibe instalando el plugin, no clonando el repo 
 | `plugins/git-branches/` | Plugin aparte: un mod de Claude Code (`hooks/register.tsx`) con sus tests |
 | `plugins/snippets/` | Plugin aparte: el mod ✎ snippets, con sus tests y `snippets/*.md` (los textos). Editar un texto es cambiar el plugin: sube su versión |
 | `plugins/context-meter/` | Plugin aparte: el mod ◔ del contexto en el pie, con sus tests |
+| `docs/configuracion-maquina.md` | Plugins y settings de la máquina principal, para dejar otra igual. Si cambias plugins o settings, actualízalo en el mismo PR |
 
 Todo está en español: skills, agentes, commits y documentación.
 

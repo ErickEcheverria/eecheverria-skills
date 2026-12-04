@@ -163,6 +163,9 @@ Para traer la última versión:
 claude plugin marketplace update paloblanco
 ```
 
+Para dejar una máquina igual a la principal (todos los plugins, los marketplaces y los settings), sigue
+[`docs/configuracion-maquina.md`](docs/configuracion-maquina.md).
+
 Ventaja sobre clonar directo en `~/.claude/skills`: ese directorio queda libre para las skills
 personales de cada quien, y las de este repo llegan namespaceadas bajo el plugin, sin chocar.
 
