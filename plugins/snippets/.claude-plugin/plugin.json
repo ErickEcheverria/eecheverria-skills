@@ -1,7 +1,7 @@
 {
   "name": "snippets",
-  "version": "0.1.0",
-  "description": "Botón ✎ snippets en el pie y /snip: pone en el prompt, sin enviarlos, los textos que se escriben en cada sesión (arranque, nueva feature, pruebas con Chrome) para editarlos antes de mandarlos.",
+  "version": "0.2.0",
+  "description": "Botón ✎ snippets en el pie y /snip: pone en el prompt, sin enviarlos, los textos que se escriben en cada sesión (arranque, nueva feature con sus pruebas en Chrome) para editarlos antes de mandarlos.",
   "author": {
     "name": "Erick Echeverría",
     "email": "erickecheverria77@outlook.com"
