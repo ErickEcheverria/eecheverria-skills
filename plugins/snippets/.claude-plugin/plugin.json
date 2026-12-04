@@ -1,0 +1,12 @@
+{
+  "name": "snippets",
+  "version": "0.1.0",
+  "description": "Botón ✎ snippets en el pie y /snip: pone en el prompt, sin enviarlos, los textos que se escriben en cada sesión (arranque, nueva feature, pruebas con Chrome) para editarlos antes de mandarlos.",
+  "author": {
+    "name": "Erick Echeverría",
+    "email": "eecheverria@paloblanco.com"
+  },
+  "homepage": "https://github.com/ErickEcheverria/eecheverria-skills/tree/main/plugins/snippets",
+  "repository": "https://github.com/ErickEcheverria/eecheverria-skills",
+  "types": "./types/index.d.ts"
+}
