@@ -22,13 +22,14 @@ Cada texto es un `.md` en [`snippets/`](snippets/):
 ```markdown
 # Nueva feature
 
-Vamos a trabajar en un nuevo feature. A partir de main, crea la rama feat/[nombre-feature]. …
+Vamos a trabajar en una nueva feature: [qué debe hacer]. Crea la rama feat/[nombre-feature] desde main …
 ```
 
 - **El nombre del archivo** da el orden y la clave: `02-feature.md` sale segundo y se pide con `/snip feature`.
 - **La primera línea `# …`** es el título del menú y no se copia al prompt; el resto sí.
 - **Para agregar o cambiar uno**, edita el `.md` y **sube la versión del plugin** (su `plugin.json` y su entrada en el `marketplace.json` de la raíz): sin eso, quien ya lo tiene instalado no recibe el cambio.
 - **Son para el equipo**: escríbelos sin datos de una persona ni de una máquina.
+- **El de arranque usa la skill `eecheverria-senior-dev`**, que viene en el plugin `pb-skills`: instálalo también (`claude plugin install pb-skills@paloblanco`).
 
 ## Instalar
 

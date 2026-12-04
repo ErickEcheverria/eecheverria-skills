@@ -1,3 +1,3 @@
 # Arranque de sesión
 
-Durante toda la sesión utiliza la skill /pb-skills:eecheverria-senior-dev. Cambia a la rama main, baja los cambios del remoto y haz un reconocimiento inicial del proyecto.
+Durante toda la sesión utiliza la skill /pb-skills:eecheverria-senior-dev. En cada repo del directorio, cambia a la rama main y baja los cambios del remoto; si alguno tiene cambios sin commitear, no lo toques y avísame. Después haz el reconocimiento inicial de la skill.

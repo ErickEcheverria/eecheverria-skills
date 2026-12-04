@@ -1,3 +1,3 @@
 # Pruebas con Chrome
 
-Para las pruebas, levanta el proyecto en local y abre Chrome con el MCP de Claude in Chrome para que me ayudes con las pruebas funcionales. Al terminar, deja el proyecto y el navegador abiertos para que yo haga mis pruebas después.
+Para las pruebas funcionales de los cambios de esta rama, levanta el proyecto en local (si ya está corriendo, no levantes otro) y pruébalos tú en Chrome con el MCP de Claude in Chrome. Al terminar, no detengas los servidores ni cierres las pestañas: voy a seguir probando yo.
