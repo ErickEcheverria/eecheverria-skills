@@ -6,14 +6,13 @@ Un mod de Claude Code: un botón **✎ snippets** en el pie que pone en el promp
 ✎ Snippets · elige uno y queda en el prompt, sin enviarse
   1  Arranque de sesión  /snip arranque
   2  Nueva feature       /snip feature
-  3  Pruebas con Chrome  /snip pruebas
   ✓ «Nueva feature» quedó en el prompt: edítalo y envíalo.
 ```
 
 - **El botón** abre el menú; un clic en un texto lo pone en el prompt. Por debajo de 100 columnas el botón es solo `✎`. Solo aparece si hay textos.
-- **`/snip`** abre el mismo menú. **`/snip feature`** pone ese texto directo, y **`/snip feature pruebas`** pone varios seguidos, en ese orden.
+- **`/snip`** abre el mismo menú. **`/snip feature`** pone ese texto directo, y **`/snip arranque feature`** pone varios seguidos, en ese orden.
 - **No borra lo que escribiste**: si el prompt ya tiene algo, el texto se agrega al final, separado por una línea en blanco. Así, desde el menú, se pueden sumar varios.
-- **Las partes que cambian** van marcadas con corchetes (`feat/[nombre-feature]`) para encontrarlas al editar.
+- **Lo que cambia cada vez va al final** (`Descripción de la feature:`): el cursor queda justo ahí y solo hay que escribir. Si algo tiene que ir en medio, márcalo con corchetes (`[qué probar]`) para encontrarlo al editar.
 
 ## Los textos
 
@@ -22,7 +21,9 @@ Cada texto es un `.md` en [`snippets/`](snippets/):
 ```markdown
 # Nueva feature
 
-Vamos a trabajar en una nueva feature: [qué debe hacer]. Crea la rama feat/[nombre-feature] desde main …
+Vamos a trabajar en una nueva feature, descrita al final de este mensaje. …
+
+Descripción de la feature:
 ```
 
 - **El nombre del archivo** da el orden y la clave: `02-feature.md` sale segundo y se pide con `/snip feature`.
