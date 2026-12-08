@@ -166,8 +166,8 @@ sostiene la evidencia.
 - **Fitts en una frase: grande y cerca es rápido; chico y lejos es lento.** El target crece con la
   importancia y la frecuencia de la acción.
 - **Tamaño mínimo táctil:** apunta a **44×44 px CSS** (WCAG 2.1 SC 2.5.5, nivel AAA); el mínimo exigible
-  en AA es 24×24 px (WCAG 2.2 SC 2.5.8). Si el proyecto se rige por WCAG 2.1 AA como
-  `eecheverria-frontend-react`, 44 px sigue siendo la meta sensata en móvil.
+  en AA es 24×24 px (WCAG 2.2 SC 2.5.8), el estándar de `eecheverria-frontend-react`. Cumplir
+  el mínimo no es la meta: en móvil, apunta a 44 px.
 - **El área clicable incluye la etiqueta.** Un checkbox de 16 px cuyo `<label>` no es clicable
   desperdicia target gratis.
 - **Fitts invertido para lo destructivo:** "Eliminar" no debe estar pegado a "Guardar" ni ser igual de
