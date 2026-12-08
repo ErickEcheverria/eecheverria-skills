@@ -34,7 +34,7 @@
     {
       "name": "snippets",
       "source": "./plugins/snippets",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "category": "productivity",
       "description": "Botón ✎ snippets en el pie y /snip: pone en el prompt, sin enviarlos, los textos que se escriben en cada sesión (arranque, nueva feature, bug, cierre y push, después del merge, despliegue, pantalla, revisión de UI) para editarlos antes de mandarlos.",
       "author": {
