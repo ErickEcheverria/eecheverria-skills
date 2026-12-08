@@ -137,7 +137,7 @@ Además de `pb-skills`, el marketplace `paloblanco` lista plugins que se instala
 | Plugin | Qué hace |
 |---|---|
 | **`git-branches`** | Botón **⎇ branches** en el pie de Claude Code: muestra en el chat la rama actual de cada proyecto git de la carpeta (ella y sus subcarpetas directas), despliega todas sus ramas y permite cambiar de rama o hacer pull a un clic, solo con el proyecto limpio. [Más detalle](plugins/git-branches/README.md). |
-| **`snippets`** | Botón **✎ snippets** en el pie de Claude Code y `/snip`: pone en el prompt, sin enviarlos, los textos que se escriben en cada sesión (arranque, nueva feature con sus pruebas en Chrome) para editarlos antes de mandarlos. Los textos son `.md` en `plugins/snippets/snippets/`. [Más detalle](plugins/snippets/README.md). |
+| **`snippets`** | Botón **✎ snippets** en el pie de Claude Code y `/snip`: pone en el prompt, sin enviarlos, los textos que se escriben en cada sesión (arranque, nueva feature, bug, cierre y push, después del merge, despliegue) para editarlos antes de mandarlos. Los textos son `.md` en `plugins/snippets/snippets/`. [Más detalle](plugins/snippets/README.md). |
 | **`context-meter`** | Medidor **◔** en el pie de Claude Code: muestra en vivo cuánto ocupa la ventana de contexto (porcentaje, barra de color y tokens). Un clic pone en el chat el desglose por categoría, como `/context`. [Más detalle](plugins/context-meter/README.md). |
 
 ```bash
