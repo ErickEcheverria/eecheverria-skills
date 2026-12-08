@@ -262,7 +262,7 @@ No saltes niveles de encabezado. No uses estilos de encabezado para contenido qu
 ### Color
 
 - Usa **tokens semánticos**: `text-primary`, `bg-surface`, `border-default` — no hex crudos. El porqué: los tokens permiten temas (claro/oscuro) y cambios globales en un solo lugar.
-- Asegura contraste suficiente: 4.5:1 texto normal, 3:1 texto grande (18px+).
+- Asegura contraste suficiente: 4.5:1 texto normal, 3:1 texto grande (24px, o 18.67px en negrita; en Tailwind, `text-2xl` o `text-xl font-bold` en adelante).
 - No dependas solo del color para transmitir información (suma icono, texto o patrón).
 
 ## Accesibilidad (WCAG 2.1 AA)
@@ -363,7 +363,7 @@ Antes reference externo; ahora vive aquí. Recórrelo al terminar cualquier UI.
 - [ ] Tablas con `<th scope>` en sus encabezados
 
 **Visual**
-- [ ] Contraste de texto ≥ 4.5:1 (normal) o ≥ 3:1 (grande, 18px+)
+- [ ] Contraste de texto ≥ 4.5:1 (normal) o ≥ 3:1 (grande: 24px, o 18.67px en negrita)
 - [ ] Componentes de UI con contraste ≥ 3:1 contra el fondo
 - [ ] El color no es el único medio para transmitir información
 - [ ] El texto se puede escalar a 200% sin romper el layout
