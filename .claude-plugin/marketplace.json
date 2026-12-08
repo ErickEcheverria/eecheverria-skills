@@ -10,9 +10,9 @@
     {
       "name": "pb-skills",
       "source": "./",
-      "version": "1.7.4",
+      "version": "1.8.0",
       "category": "productivity",
-      "description": "Capa base senior-dev + transversales (clean-code, git-workflow, api-design, source-driven, doubt-driven, security, performance, observability, ux-laws), stack (frontend-react, untitled-ui, dpb-design-system, backend-hono-drizzle), producto (idea-refine, write-user-story, changelog-deploy, launch-video, manual-usuario) y agentes revisores (revisor-adversarial, revisor-seguridad).",
+      "description": "Capa base senior-dev + transversales (clean-code, git-workflow, api-design, source-driven, doubt-driven, security, performance, observability, ux-laws, ui-craft), stack (frontend-react, untitled-ui, dpb-design-system, backend-hono-drizzle), producto (idea-refine, write-user-story, changelog-deploy, launch-video, manual-usuario) y agentes revisores (revisor-adversarial, revisor-seguridad).",
       "author": {
         "name": "Erick Echeverría",
         "email": "eecheverria@paloblanco.com"

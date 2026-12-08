@@ -166,8 +166,8 @@ sostiene la evidencia.
 - **Fitts en una frase: grande y cerca es rápido; chico y lejos es lento.** El target crece con la
   importancia y la frecuencia de la acción.
 - **Tamaño mínimo táctil:** apunta a **44×44 px CSS** (WCAG 2.1 SC 2.5.5, nivel AAA); el mínimo exigible
-  en AA es 24×24 px (WCAG 2.2 SC 2.5.8). Si el proyecto se rige por WCAG 2.1 AA como
-  `eecheverria-frontend-react`, 44 px sigue siendo la meta sensata en móvil.
+  en AA es 24×24 px (WCAG 2.2 SC 2.5.8), el estándar de `eecheverria-frontend-react`. Cumplir
+  el mínimo no es la meta: en móvil, apunta a 44 px.
 - **El área clicable incluye la etiqueta.** Un checkbox de 16 px cuyo `<label>` no es clicable
   desperdicia target gratis.
 - **Fitts invertido para lo destructivo:** "Eliminar" no debe estar pegado a "Guardar" ni ser igual de
@@ -345,6 +345,7 @@ Esta skill decide **qué debe pasar en la interfaz y por qué**; otras ponen el 
 | Medir y arreglar la lentitud real detrás del Umbral de Doherty | `eecheverria-performance` |
 | Simplificar el código resultante sin cambiar comportamiento | `eecheverria-clean-code` |
 | Afinar el alcance del feature antes de diseñarlo (Tesler/Occam/Pareto en la idea) | `eecheverria-idea-refine` |
+| El detalle de la implementación: layout que no se desborda, tipografía, redacción de textos, movimiento | `eecheverria-ui-craft` |
 | Disciplina de sesión, supuestos, push back y verificación | `eecheverria-senior-dev` |
 
 Al **revisar** una UI ajena, combina esta skill con el criterio de alcance de `eecheverria-senior-dev`:

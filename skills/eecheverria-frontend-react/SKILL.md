@@ -1,6 +1,6 @@
 ---
 name: eecheverria-frontend-react
-description: Construye UI de calidad de producción en React (React + Tailwind) — arquitectura de componentes, gestión de estado, adherencia a un design system con estética minimalista (anti "AI aesthetic"), accesibilidad WCAG 2.1 AA, responsive mobile-first y estados de vacío/carga/error. Actívate SIEMPRE que el usuario trabaje frontend en un proyecto React y diga frases como "crea un componente en React", "hazme un formulario", "una tabla", "un dashboard", "una vista/página", "un modal", "mejora la accesibilidad", "agrega estados de carga/error", "esto se ve muy 'de IA'", "aplica el design system", o "hazlo responsive". Es la capa de INGENIERÍA DE UI para proyectos React y complementa a la capa base eecheverria-senior-dev (delega en ella la disciplina de sesión y en eecheverria-clean-code la calidad transversal). Si dudas entre activarla en un contexto de frontend React, actívala.
+description: Construye UI de calidad de producción en React (React + Tailwind) — arquitectura de componentes, gestión de estado, adherencia a un design system con estética minimalista (anti "AI aesthetic"), accesibilidad WCAG 2.2 AA, responsive mobile-first y estados de vacío/carga/error. Actívate SIEMPRE que el usuario trabaje frontend en un proyecto React y diga frases como "crea un componente en React", "hazme un formulario", "una tabla", "un dashboard", "una vista/página", "un modal", "mejora la accesibilidad", "agrega estados de carga/error", "esto se ve muy 'de IA'", "aplica el design system", o "hazlo responsive". Es la capa de INGENIERÍA DE UI para proyectos React y complementa a la capa base eecheverria-senior-dev (delega en ella la disciplina de sesión y en eecheverria-clean-code la calidad transversal). Si dudas entre activarla en un contexto de frontend React, actívala.
 ---
 
 # eecheverria-frontend-react
@@ -262,12 +262,14 @@ No saltes niveles de encabezado. No uses estilos de encabezado para contenido qu
 ### Color
 
 - Usa **tokens semánticos**: `text-primary`, `bg-surface`, `border-default` — no hex crudos. El porqué: los tokens permiten temas (claro/oscuro) y cambios globales en un solo lugar.
-- Asegura contraste suficiente: 4.5:1 texto normal, 3:1 texto grande (18px+).
+- Asegura contraste suficiente: 4.5:1 texto normal, 3:1 texto grande (24px, o 18.67px en negrita; en Tailwind, `text-2xl` o `text-xl font-bold` en adelante).
 - No dependas solo del color para transmitir información (suma icono, texto o patrón).
 
-## Accesibilidad (WCAG 2.1 AA)
+El detalle fino —qué hijos se encogen y cómo se trunca, interlineado y `tabular-nums`, inputs de 16 px en móvil, textos de interfaz y movimiento— está en `eecheverria-ui-craft`; recorre su "Antes de terminar" al cerrar una UI.
 
-No es "un extra": es un requisito legal en muchas jurisdicciones y un estándar de calidad de ingeniería. Todo componente debe cumplirlo.
+## Accesibilidad (WCAG 2.2 AA)
+
+No es "un extra": es un requisito legal en muchas jurisdicciones y un estándar de calidad de ingeniería. Todo componente debe cumplirlo. WCAG 2.2 incluye todo lo de 2.1 y suma criterios que pegan directo en apps de trabajo: foco que no queda tapado, alternativa al arrastre, tamaño mínimo de los targets, ayuda en un lugar fijo, no pedir dos veces el mismo dato y no exigir memoria para iniciar sesión (ver "Lo nuevo de WCAG 2.2" abajo).
 
 ### Navegación por teclado
 
@@ -340,6 +342,35 @@ function Dialog({ isOpen, onClose }: DialogProps) {
 }
 ```
 
+### Lo nuevo de WCAG 2.2
+
+Criterios que 2.2 agrega al nivel AA (los de nivel A también cuentan) y cómo se cumplen en React:
+
+| Criterio | Qué exige | En la práctica |
+|---|---|---|
+| 2.4.11 Foco no oculto (mínimo) | El elemento con foco no queda **totalmente** tapado por contenido del propio autor | Encabezados y pies fijos, banners y toasts no tapan lo enfocado: `scroll-padding-top`/`bottom` con su alto en el contenedor de scroll |
+| 2.5.7 Movimientos de arrastre | Todo lo que se hace arrastrando se puede hacer con un solo puntero sin arrastrar | Reordenar con botones «Subir»/«Bajar» o un menú «Mover a…»; un slider que también acepta clic en la pista y teclado |
+| 2.5.8 Tamaño del target (mínimo) | Targets de al menos 24×24 px CSS, o con espacio suficiente alrededor | Botones de icono con `size-6` como piso; la meta en móvil sigue siendo 44×44 (ver `eecheverria-ux-laws`) |
+| 3.2.6 Ayuda consistente (A) | Si hay un mecanismo de ayuda (contacto, chat, enlace de soporte), está en el mismo lugar relativo en todas las pantallas | Ponlo en el shell, no pantalla por pantalla |
+| 3.3.7 Entrada redundante (A) | No pedir otra vez, en el mismo proceso, un dato que el usuario ya dio | Rellénalo o permite elegirlo («Igual que la dirección de entrega») |
+| 3.3.8 Autenticación accesible (mínimo) | Iniciar sesión no exige una prueba cognitiva (recordar, transcribir, resolver) sin alternativa | Permite pegar en los campos y deja funcionar al gestor de contraseñas (`autoComplete="current-password"`); nunca bloquees el pegado |
+
+Y 4.1.1 (Procesamiento) quedó obsoleto en 2.2: el HTML mal formado ya no es un fallo por sí mismo, aunque
+sigue rompiendo cosas.
+
+Prácticas que acompañan a estos criterios:
+
+- **Foco visible solo cuando sirve:** estiliza con `focus-visible:` (teclado), no con `focus:`, para no
+  pintar el anillo en cada clic; nunca `outline-none` sin un reemplazo visible.
+- **Foco al cambiar de ruta:** en una SPA, al navegar mueve el foco al `<h1>` de la vista nueva (con
+  `tabIndex={-1}`) o a su contenedor principal; si no, el lector de pantalla se queda en el enlace viejo.
+- **Las regiones `aria-live` existen antes de anunciar:** monta el contenedor vacío desde el inicio y
+  cambia su texto después; una región que se inserta ya con el mensaje suele no anunciarse.
+- **No deshabilites el envío hasta que el formulario sea válido:** un botón deshabilitado no explica qué
+  falta. Déjalo activo, valida al enviar y lleva el foco al primer error. Deshabilitarlo **mientras
+  envía** sí es correcto, igual que en la confirmación destructiva que pide escribir el nombre del
+  objeto: ahí el botón deshabilitado es la salvaguarda.
+
 ### Checklist de accesibilidad (inline)
 
 Antes reference externo; ahora vive aquí. Recórrelo al terminar cualquier UI.
@@ -347,7 +378,10 @@ Antes reference externo; ahora vive aquí. Recórrelo al terminar cualquier UI.
 **Teclado**
 - [ ] Todo elemento interactivo es enfocable con Tab
 - [ ] El orden de foco sigue el orden visual/lógico
-- [ ] El foco es visible (outline/ring; **no** lo elimines, estilízalo)
+- [ ] El foco es visible (outline/ring; **no** lo elimines, estilízalo con `focus-visible:`)
+- [ ] El elemento enfocado no queda tapado por encabezados, pies fijos, banners ni toasts
+- [ ] Todo lo que se arrastra tiene una alternativa sin arrastre
+- [ ] Al cambiar de ruta, el foco va a la vista nueva
 - [ ] Widgets propios con soporte de teclado (Enter para activar, Escape para cerrar)
 - [ ] Sin trampas de teclado (siempre se puede salir con Tab)
 - [ ] Enlace "saltar al contenido" al inicio, visible al menos con foco
@@ -363,7 +397,7 @@ Antes reference externo; ahora vive aquí. Recórrelo al terminar cualquier UI.
 - [ ] Tablas con `<th scope>` en sus encabezados
 
 **Visual**
-- [ ] Contraste de texto ≥ 4.5:1 (normal) o ≥ 3:1 (grande, 18px+)
+- [ ] Contraste de texto ≥ 4.5:1 (normal) o ≥ 3:1 (grande: 24px, o 18.67px en negrita)
 - [ ] Componentes de UI con contraste ≥ 3:1 contra el fondo
 - [ ] El color no es el único medio para transmitir información
 - [ ] El texto se puede escalar a 200% sin romper el layout
@@ -376,12 +410,16 @@ Antes reference externo; ahora vive aquí. Recórrelo al terminar cualquier UI.
 - [ ] Estado de error visible por más que el color (icono, texto, borde)
 - [ ] Errores de envío resumidos y enfocables
 - [ ] Campos conocidos usan `autoComplete` (p. ej. `type="email" autoComplete="email"`)
+- [ ] No se pide dos veces el mismo dato en un proceso; se rellena o se puede elegir
+- [ ] Se puede pegar en todos los campos, incluida la contraseña
+- [ ] El envío no está deshabilitado a la espera de que todo sea válido (solo mientras envía)
 
 **Contenido**
 - [ ] Idioma declarado (`<html lang="es">`)
 - [ ] Página con `<title>` descriptivo
 - [ ] Los enlaces se distinguen del texto (no solo por color)
-- [ ] Áreas táctiles ≥ 44x44px en móvil
+- [ ] Targets de al menos 24×24 px (o con espacio suficiente); 44×44 como meta en móvil
+- [ ] La ayuda (soporte, contacto) está en el mismo lugar en todas las pantallas
 - [ ] Estados vacíos con significado (no pantallas en blanco)
 
 **Regiones `aria-live` (referencia rápida)**
@@ -408,7 +446,7 @@ Diseña primero para móvil y luego expande. El porqué: retroadaptar un layout 
 </div>
 ```
 
-Prueba en estos breakpoints: **320px, 768px, 1024px, 1440px**.
+Prueba en estos breakpoints: **320px, 768px, 1024px, 1440px**, y también 1 px por debajo de cada corte que use el proyecto (767px, 1023px): ahí es donde un layout se rompe.
 
 ## Estados de vacío, carga y error
 

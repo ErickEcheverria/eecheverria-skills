@@ -433,6 +433,9 @@ Y el resto del ecosistema:
 - **`eecheverria-ux-laws`** — el criterio de UX detrás de la composición: cuántas opciones caben en la
   vista, qué se destaca, cómo se agrupa y dónde va cada acción. Esa skill decide qué debe pasar en
   pantalla; esta, con qué componentes y tokens se construye.
+- **`eecheverria-ui-craft`** — el oficio sobre lo ya compuesto: layout que no se desborda, tipografía,
+  textos de interfaz y movimiento de la UI propia. Manda esta skill: sus recetas se escriben con estos
+  tokens, sin colores crudos ni `dark:`, y no retocan los componentes del catálogo.
 - **`eecheverria-clean-code`** — cuando el ensamblado crezca: extraer, nombrar, quitar duplicación.
   Ojo con una excepción: **no "limpies" los componentes que trajo el CLI**; son código generado que se
   actualiza con el CLI. Refactoriza tu composición, no el catálogo.

@@ -33,6 +33,7 @@ flowchart TD
         PERF["⚡ performance"]
         OBS["📈 observability"]
         UXL["🧭 ux-laws"]
+        UIC["✨ ui-craft"]
     end
 
     subgraph S["🎯 Stack"]
@@ -63,6 +64,7 @@ flowchart TD
     SD --> S
     SD --> U
     UXL --> RE
+    UIC --> RE
     DD -. lanza .-> RA
     SEC -. lanza .-> RS
 
@@ -92,6 +94,7 @@ flowchart TD
 | **`eecheverria-performance`** | Optimización con disciplina de medición (MEASURE → IDENTIFY → FIX → VERIFY → GUARD): N+1, paginación, re-renders, bundle. Rechaza la optimización prematura. |
 | **`eecheverria-observability`** | Instrumentar para producción: logging estructurado (pino + correlation IDs), métricas RED, tracing (OpenTelemetry), alertas sobre síntomas y health checks. Adaptada a Hono/Drizzle. |
 | **`eecheverria-ux-laws`** | Criterio de UX al diseñar interfaces: convierte cada ley de [Laws of UX](https://lawsofux.com/es/) en una consecuencia concreta de la UI (Hick, Fitts, Jakob, Gestalt, Umbral de Doherty, Von Restorff, Tesler/Occam/Pareto). Incluye el catálogo de las 30 leyes y cómo resolver los conflictos entre ellas. |
+| **`eecheverria-ui-craft`** | Oficio de interfaz: layout que no se desborda (`min-w-0`, `minmax`, `dvh`, `@container`, truncado con salida), tipografía (interlineado, cifras tabulares, inputs de 16 px), textos de interfaz en español (botones, errores, vacíos, confirmaciones), movimiento y pulido de superficies e iconos, con un modo revisión por severidad. Subordinada a `ux-laws`, `frontend-react`, `untitled-ui` y `dpb-design-system`. Adaptada de [`jakubkrehel/skills`](https://github.com/jakubkrehel/skills) (MIT). |
 
 ### 🎯 Stack — específicas por tecnología
 
