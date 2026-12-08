@@ -368,7 +368,8 @@ Prácticas que acompañan a estos criterios:
   cambia su texto después; una región que se inserta ya con el mensaje suele no anunciarse.
 - **No deshabilites el envío hasta que el formulario sea válido:** un botón deshabilitado no explica qué
   falta. Déjalo activo, valida al enviar y lleva el foco al primer error. Deshabilitarlo **mientras
-  envía** sí es correcto.
+  envía** sí es correcto, igual que en la confirmación destructiva que pide escribir el nombre del
+  objeto: ahí el botón deshabilitado es la salvaguarda.
 
 ### Checklist de accesibilidad (inline)
 

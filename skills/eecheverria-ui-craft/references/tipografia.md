@@ -45,8 +45,9 @@ tamaño; un `24px` fijo no lo hace.
 
 ## Tracking
 
-- Títulos de 24 px o más: −0.01 a −0.02 em (`tracking-tight`).
-- Etiquetas en mayúsculas de 14 px o menos: +0.05 em (`tracking-wide`).
+- Títulos de 24 px o más: −0.01 a −0.02 em (`tracking-[-0.015em]`; `tracking-tight` es −0.025 em, ya un
+  poco más).
+- Etiquetas en mayúsculas de 14 px o menos: +0.05 em (`tracking-wider`).
 - Cuerpo: 0.
 - Siempre en `em`, nunca en `px`. El kerning viene en la fuente: `font-kerning: none` nunca es un arreglo.
 

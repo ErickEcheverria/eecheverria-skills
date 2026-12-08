@@ -96,7 +96,7 @@ Todo lo que se **mueve** (traslado, escala de entrada o salida, desenfoque) va b
 opacidad puede quedarse para todos, y es mejor que quitar el elemento de golpe:
 
 ```tsx
-<div className="transition-opacity duration-150 ease-out motion-safe:transition-[opacity,transform] motion-safe:duration-300" />
+<div className="transition-opacity duration-150 ease-out motion-safe:transition-[opacity,translate,scale] motion-safe:duration-300" />
 ```
 
 Un reinicio global de movimiento reducido en la hoja de estilos cuenta para CSS; no alcanza a una
@@ -107,7 +107,9 @@ puede quedarse: es feedback, no desplazamiento.
 
 - **Nunca `transition-all`:** anima propiedades que nadie quiso animar (colores al cambiar de tema) y,
   si toca `width` o `padding`, recalcula el layout en cada cuadro. Nombra lo que cambia:
-  `transition-[opacity,transform]`, `transition-colors`, `transition-transform`.
+  `transition-[opacity,translate,scale]`, `transition-colors`, `transition-transform`. En Tailwind 4,
+  `translate-*` y `scale-*` usan las propiedades `translate` y `scale`, no `transform`:
+  `transition-[opacity,transform]` no las anima; `transition-transform` sí cubre las cuatro.
 - Anima `transform`, `opacity` y `filter`, que no recalculan el layout. La única propiedad de layout que
   vale la pena animar es una altura **medida**.
 - `will-change` solo después de **ver** un tirón en el primer cuadro o un salto de 1–2 px al empezar o

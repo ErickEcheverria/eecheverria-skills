@@ -173,7 +173,7 @@ Busca estos patrones en lo que escribiste o tocaste:
 | `"Tienes " + n + " mensajes"`, `n === 1 ? "" : "s"` | Un mensaje con plural (`Intl.PluralRules`) |
 | `toLocaleDateString()` sin locale, fechas armadas con `getMonth()` | `Intl.DateTimeFormat` con el locale del producto |
 | `aria-label="Basurero"`, `"X"`, `"Ícono de cerrar"` | La acción: «Eliminar proyecto», «Cerrar diálogo» |
-| `transition-all` o `transition: all` | Las propiedades que cambian: `transition-[opacity,transform]` |
+| `transition-all` o `transition: all` | Las propiedades que cambian: `transition-[opacity,translate,scale]` (en Tailwind 4, `translate-*` y `scale-*` usan las propiedades `translate` y `scale`, no `transform`) |
 | `animate-*` o keyframes en un hover o un estado abierto/cerrado | Una transición sobre las mismas propiedades |
 | `translate`, `scale` o `blur` animados sin `motion-safe:`/`motion-reduce:` | `motion-safe:` en el movimiento; con movimiento reducido, solo opacidad |
 | Popover o menú que escala desde el centro estando anclado a un botón | `transform-origin` hacia el disparador |
