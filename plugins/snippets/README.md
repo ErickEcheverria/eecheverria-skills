@@ -6,6 +6,10 @@ Un mod de Claude Code: un botón **✎ snippets** en el pie que pone en el promp
 ✎ Snippets · elige uno y queda en el prompt, sin enviarse
   1  Arranque de sesión  /snip arranque
   2  Nueva feature       /snip feature
+  3  Bug                 /snip bug
+  4  Cierre y push       /snip cierre
+  5  Después del merge   /snip merge
+  6  Despliegue          /snip despliegue
   ✓ «Nueva feature» quedó en el prompt: edítalo y envíalo.
 ```
 
@@ -30,7 +34,7 @@ Descripción de la feature:
 - **La primera línea `# …`** es el título del menú y no se copia al prompt; el resto sí.
 - **Para agregar o cambiar uno**, edita el `.md` y **sube la versión del plugin** (su `plugin.json` y su entrada en el `marketplace.json` de la raíz): sin eso, quien ya lo tiene instalado no recibe el cambio.
 - **Son para el equipo**: escríbelos sin datos de una persona ni de una máquina.
-- **El de arranque usa la skill `eecheverria-senior-dev`**, que viene en el plugin `pb-skills`: instálalo también (`claude plugin install pb-skills@paloblanco`).
+- **El de arranque y el de despliegue usan skills del plugin `pb-skills`** (`eecheverria-senior-dev` y `changelog-deploy`): instálalo también (`claude plugin install pb-skills@paloblanco`).
 
 ## Instalar
 
