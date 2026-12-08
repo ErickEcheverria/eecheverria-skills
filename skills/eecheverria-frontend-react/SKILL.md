@@ -265,6 +265,8 @@ No saltes niveles de encabezado. No uses estilos de encabezado para contenido qu
 - Asegura contraste suficiente: 4.5:1 texto normal, 3:1 texto grande (24px, o 18.67px en negrita; en Tailwind, `text-2xl` o `text-xl font-bold` en adelante).
 - No dependas solo del color para transmitir información (suma icono, texto o patrón).
 
+El detalle fino —qué hijos se encogen y cómo se trunca, interlineado y `tabular-nums`, inputs de 16 px en móvil, textos de interfaz y movimiento— está en `eecheverria-ui-craft`; recorre su "Antes de terminar" al cerrar una UI.
+
 ## Accesibilidad (WCAG 2.2 AA)
 
 No es "un extra": es un requisito legal en muchas jurisdicciones y un estándar de calidad de ingeniería. Todo componente debe cumplirlo. WCAG 2.2 incluye todo lo de 2.1 y suma criterios que pegan directo en apps de trabajo: foco que no queda tapado, alternativa al arrastre, tamaño mínimo de los targets, ayuda en un lugar fijo, no pedir dos veces el mismo dato y no exigir memoria para iniciar sesión (ver "Lo nuevo de WCAG 2.2" abajo).
@@ -443,7 +445,7 @@ Diseña primero para móvil y luego expande. El porqué: retroadaptar un layout 
 </div>
 ```
 
-Prueba en estos breakpoints: **320px, 768px, 1024px, 1440px**.
+Prueba en estos breakpoints: **320px, 768px, 1024px, 1440px**, y también 1 px por debajo de cada corte que use el proyecto (767px, 1023px): ahí es donde un layout se rompe.
 
 ## Estados de vacío, carga y error
 

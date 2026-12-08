@@ -345,6 +345,7 @@ Esta skill decide **qué debe pasar en la interfaz y por qué**; otras ponen el 
 | Medir y arreglar la lentitud real detrás del Umbral de Doherty | `eecheverria-performance` |
 | Simplificar el código resultante sin cambiar comportamiento | `eecheverria-clean-code` |
 | Afinar el alcance del feature antes de diseñarlo (Tesler/Occam/Pareto en la idea) | `eecheverria-idea-refine` |
+| El detalle de la implementación: layout que no se desborda, tipografía, redacción de textos, movimiento | `eecheverria-ui-craft` |
 | Disciplina de sesión, supuestos, push back y verificación | `eecheverria-senior-dev` |
 
 Al **revisar** una UI ajena, combina esta skill con el criterio de alcance de `eecheverria-senior-dev`:

@@ -281,6 +281,7 @@ tarea entra en un dominio con skill propia, delega ahí sin perder la disciplina
 | Cuando la tarea es… | Apóyate en… |
 | --- | --- |
 | Diseñar o revisar la UI antes de implementarla: cuántas opciones, jerarquía, agrupación, targets, esperas (criterio de UX) | `eecheverria-ux-laws` |
+| Pulir o revisar el detalle de una UI: layout que no se desborda, tipografía, textos de interfaz, movimiento, superficies e iconos | `eecheverria-ui-craft` |
 | Frontend en React (app, vista, componente, form, tabla, dashboard; UI, estados, accesibilidad) | `eecheverria-frontend-react` |
 | Construir UI en un proyecto con el design system **Untitled UI React** (catálogo, CLI `add`, tokens semánticos) | `eecheverria-untitled-ui` |
 | Crear o trabajar el frontend de una app interna de DPB: el paquete `@desarrollospaloblanco/ui` (catálogo y tema) más la cara DPB (isotipo, shell, piezas comunes), o cualquier pantalla en un proyecto con `@desarrollospaloblanco/ui` o `src/features/shell/`. Se carga junto con `eecheverria-untitled-ui` | `dpb-design-system` |

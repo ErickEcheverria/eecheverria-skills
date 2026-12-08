@@ -500,6 +500,9 @@ Antes de decir "listo" en una app con la capa DPB:
 
 - **`eecheverria-senior-dev`**: capa base. El `CLAUDE.md` del proyecto manda; confirma antes de
   crear el proyecto o de cualquier copia que cree estructura; nunca manipules el token del usuario.
+- **`eecheverria-ui-craft`**: el oficio de interfaz (layout que no se desborda, tipografía, textos,
+  movimiento). Manda esta skill: las sombras de la regla 4, la transición entre pantallas de
+  `references/patrones.md` y el idioma le ganan a sus puntos de partida.
 - **`eecheverria-git-workflow`**: commitea aparte el arranque (commit base), la capa DPB copiada
   (código de plantilla) y las pantallas: mezclarlos hace el diff irrevisable.
 - **`dpbranding`**: usa los mismos colores (#2C589A y #CC1F37, los de su `SKILL.md`). Su
