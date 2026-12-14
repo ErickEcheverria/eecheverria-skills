@@ -6,11 +6,9 @@ Un mod de Claude Code: un botón **✎ snippets** en el pie que pone en el promp
 ✎ Snippets · elige uno y queda en el prompt, sin enviarse
   1  Arranque de sesión  /snip arranque
   2  Feature o bug       /snip feature-or-bug
-  3  Cierre y push       /snip cierre
-  4  Después del merge   /snip merge
-  5  Despliegue          /snip despliegue
-  6  Pantalla            /snip pantalla
-  7  Revisión de UI      /snip revision-ui
+  3  Cierre              /snip cierre
+  4  Despliegue          /snip despliegue
+  5  Revisión de UI      /snip revision-ui
   ✓ «Feature o bug» quedó en el prompt: edítalo y envíalo.
 ```
 
@@ -36,8 +34,8 @@ Descripción:
 - **La primera línea `# …`** es el título del menú y no se copia al prompt; el resto sí.
 - **Para agregar o cambiar uno**, edita el `.md` y **sube la versión del plugin** (su `plugin.json` y su entrada en el `marketplace.json` de la raíz): sin eso, quien ya lo tiene instalado no recibe el cambio.
 - **Son para el equipo**: escríbelos sin datos de una persona ni de una máquina.
-- **El de pantalla es un complemento**: va antes del de feature o bug (`/snip pantalla feature-or-bug`), para que la descripción siga quedando al final.
-- **Varios usan skills del plugin `pb-skills`**: arranque (`eecheverria-senior-dev`), despliegue (`changelog-deploy`), pantalla y revisión de UI (`eecheverria-ux-laws`, `eecheverria-frontend-react`, `eecheverria-ui-craft` y las de design system). Instálalo también (`claude plugin install pb-skills@paloblanco`).
+- **La IA decide el caso**: feature-or-bug distingue feature de bug y aplica las skills de pantalla solo si el cambio toca pantallas; cierre revisa si el PR ya se mergeó y, según eso, hace el push o la limpieza.
+- **Varios usan skills del plugin `pb-skills`**: arranque (`eecheverria-senior-dev`), despliegue (`changelog-deploy`), feature-or-bug cuando toca pantallas y revisión de UI (`eecheverria-ux-laws`, `eecheverria-frontend-react`, `eecheverria-ui-craft` y las de design system). Instálalo también (`claude plugin install pb-skills@paloblanco`).
 
 ## Instalar
 
