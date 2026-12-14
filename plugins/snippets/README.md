@@ -7,7 +7,7 @@ Un mod de Claude Code: un botón **✎ snippets** en el pie que pone en el promp
   1  Arranque de sesión  /snip arranque
   2  Feature o bug       /snip feature-or-bug
   3  Cierre              /snip cierre
-  4  Despliegue          /snip despliegue
+  4  Despliegue a PROD   /snip despliegue
   5  Revisión de UI      /snip revision-ui
   ✓ «Feature o bug» quedó en el prompt: edítalo y envíalo.
 ```
