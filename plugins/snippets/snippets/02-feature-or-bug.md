@@ -1,5 +1,7 @@
 # Feature o bug
 
+Mensaje por defecto: si las observaciones del final cambian algo de este texto, mandan las observaciones.
+
 Vamos a trabajar en el cambio descrito al final de este mensaje. Por la descripción, decide si es una feature o un bug y dime cuál tomaste; si no está claro, pregúntame antes de seguir.
 
 En cada repo que el cambio toque, parte de la rama indicada al final, al día con el remoto. Si es main, crea desde ella una rama feat/ (feature) o fix/ (bug) con un nombre corto en kebab-case sacado de la descripción. Si es otra rama, es un desarrollo que continúa: cámbiate a ella, baja sus cambios del remoto y trabaja ahí, sin crear una rama nueva. Si un repo tiene cambios sin commitear o la rama no existe, no lo toques y avísame.
@@ -16,3 +18,4 @@ Para probar, decide tú si hace falta el proyecto levantado y dilo en el plan o 
 
 Rama de partida: main
 Descripción:
+Observaciones:
